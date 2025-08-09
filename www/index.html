@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加密货币预测</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px 20px;
+        }
+        
+        .coin-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #007bff;
+        }
+        
+        .coin-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .price {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .prediction-result {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            min-height: 100px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #1e7e34);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .config-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 15px;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .config-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #856404;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .success {
+            color: #155724;
+            background: #d4edda;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-high {
+            background: #ff6b6b !important;
+            color: white !important;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .install-prompt button {
+            background: white;
+            color: #007bff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 加密货币预测</h1>
+            <p>AI智能分析 · 实时提醒</p>
+        </div>
+        
+        <div class="content">
+            <!-- BTC预测区域 -->
+            <div class="coin-section">
+                <div class="coin-title">
+                    <span>₿ BTC预测</span>
+                    <span class="price" id="btc-price">加载中...</span>
+                </div>
+                <div class="prediction-result" id="btc-result">
+                    点击下方按钮获取BTC预测结果
+                </div>
+                <button class="btn btn-primary" id="btc-btn" onclick="predictCoin('BTC')">
+                    🔮 预测BTC
+                </button>
+            </div>
+            
+            <!-- ETH预测区域 -->
+            <div class="coin-section">
+                <div class="coin-title">
+                    <span>⟠ ETH预测</span>
+                    <span class="price" id="eth-price">加载中...</span>
+                </div>
+                <div class="prediction-result" id="eth-result">
+                    点击下方按钮获取ETH预测结果
+                </div>
+                <button class="btn btn-success" id="eth-btn" onclick="predictCoin('ETH')">
+                    🔮 预测ETH
+                </button>
+            </div>
+            
+            <!-- 配置区域 -->
+            <div class="config-section">
+                <div class="config-title">⚙️ 配置参数</div>
+                
+                <div class="form-group">
+                    <label>API地址:</label>
+                    <input type="text" id="api-url" value="https://chrisapi.cn/v1">
+                </div>
+                
+                <div class="form-group">
+                    <label>API Token:</label>
+                    <input type="text" id="api-token" value="sk-MF2gXIIF6eA8bjcBIciuwHMv7uNeJfbHEKdQu6WamvrWP0FH">
+                </div>
+                
+                <div class="form-group">
+                    <label>AI模型:</label>
+                    <select id="ai-model">
+                        <option value="grok-4">grok-4</option>
+                        <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+                        <option value="gpt-4">gpt-4</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>温度 (0-1):</label>
+                    <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.7">
+                    <span id="temp-value">0.7</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>胜率提醒阈值 (%):</label>
+                    <input type="range" id="alert-threshold" min="50" max="90" step="5" value="70">
+                    <span id="threshold-value">70%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PWA安装提示 -->
+    <div class="install-prompt" id="install-prompt">
+        <p>📱 安装到手机桌面，像原生APP一样使用！</p>
+        <button onclick="installApp()">安装</button>
+        <button onclick="hideInstallPrompt()">稍后</button>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
